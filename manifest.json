@@ -1,0 +1,15 @@
+{
+  "id": "cn.sbzyb.plugin.theme",
+  "name": "主题工坊",
+  "version": "1.2.0",
+  "author": "nidie2580",
+  "description": "自定义强调色与外观风格，带独立界面和悬浮窗演示。",
+  "minAppVersion": 243,
+  "entry": "main.js",
+  "permissions": ["ui.theme", "ui.toast", "storage", "window.overlay"],
+  "ui": {
+    "page": "index.html",
+    "title": "主题工坊",
+    "nav": { "title": "主题", "icon": "palette" }
+  }
+}
