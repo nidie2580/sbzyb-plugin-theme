@@ -5,13 +5,13 @@
     {
       "id": "cn.sbzyb.plugin.theme",
       "name": "主题工坊",
-      "version": "2.0.0",
-      "description": "四分块外观工作台：基础预设（M3/iOS/MiuiX/经典 + 三态色彩）、12 色角色细调、5 类控件样式独立覆盖、多套图标与弹簧动效参数调节。",
+      "version": "2.0.1",
+      "description": "一键主题预设，无需手动调参；颜色、控件、图标与弹簧动效细调默认折叠，仅自愿展开。",
       "author": "nidie2580",
       "homepage": "https://github.com/nidie2580/sbzyb-plugin-theme",
-      "zip": "https://gcore.jsdelivr.net/gh/nidie2580/sbzyb-plugin-theme@main/dist/cn.sbzyb.plugin.theme-2.0.0.sbzp",
-      "sha256": "c13a2333f3384e5221e75851c4dcc99d0bd61e1c232477cc5d883b7d1b7d1c12",
-      "mirror": "https://raw.githubusercontent.com/nidie2580/sbzyb-plugin-theme/HEAD/dist/cn.sbzyb.plugin.theme-2.0.0.sbzp"
+      "zip": "https://gcore.jsdelivr.net/gh/nidie2580/sbzyb-plugin-theme@main/dist/cn.sbzyb.plugin.theme-2.0.1.sbzp",
+      "sha256": "75c1655330426ee191e65bac2c785e4ae6866d8f3c09f2070633c30719983fdf",
+      "mirror": "https://raw.githubusercontent.com/nidie2580/sbzyb-plugin-theme/HEAD/dist/cn.sbzyb.plugin.theme-2.0.1.sbzp"
     }
   ]
 }

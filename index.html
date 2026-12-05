@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>主题工坊 2.0</title>
+<title>主题工坊 2.0.1</title>
 <style>
   :root{
     --bg:#111214; --card:#1b1d20; --card2:#24272c; --ink:#f2f3f5; --mid:#9aa0a6;
@@ -71,8 +71,8 @@
 <div class="wrap">
   <div class="top">
     <div>
-      <h1>主题工坊 <span class="badge" id="ver">v2.0.0</span></h1>
-      <div class="sub">由插件驱动的 UI 配置引擎 v2 · 宿主设置页保持极简，精细调节全在这里完成</div>
+      <h1>主题工坊 <span class="badge" id="ver">v2.0.1</span></h1>
+      <div class="sub">选一个预设即可使用，不需要懂 UI 参数；高级细调仅在自愿展开后显示。</div>
     </div>
     <button class="sec-reset" id="resetAllBtn">全部恢复默认</button>
   </div>
@@ -96,12 +96,16 @@
       <button data-mode="dark">深色</button>
       <button data-mode="system">跟随系统</button>
     </div>
-    <div class="slider-row" style="margin-top:10px">
+    <div class="sub" style="margin-top:10px">选好主题即自动应用配套色彩、图标和动效。切换预设会清除旧主题的高级覆盖。</div>
+  </div>
+
+  <details id="advancedSettings">
+    <summary style="cursor:pointer;padding:12px 0 18px;font-weight:600">高级调节（可选，默认无需修改）</summary>
+    <div class="card slider-row">
       <span>全局字号倍率</span>
       <input type="range" id="fontScale" min="0.85" max="1.25" step="0.05" value="1.00">
       <b id="fontScaleV">1.00x</b>
     </div>
-  </div>
 
   <!-- 2. 颜色细调 -->
   <div class="card">
@@ -186,6 +190,7 @@
     </div>
     <div class="spring-box" id="springPreview">▶ 点此实时预览当前弹簧曲线与悬浮窗</div>
   </div>
+  </details>
 
   <div class="card">
     <div class="sec-head"><div class="sec-title">本机状态</div></div>

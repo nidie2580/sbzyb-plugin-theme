@@ -174,7 +174,10 @@ function bind() {
     var b = e.target.closest ? e.target.closest('button') : e.target;
     if (!b || !b.getAttribute('data-theme')) return;
     var tid = b.getAttribute('data-theme');
-    applyPatch({ themeId: tid }, '已切换主题：' + tid.toUpperCase());
+    // 一次 patch 清空旧覆盖；不覆盖用户选择的 light/dark/system。
+    applyPatch({ themeId: tid, colors: null, radius: null, components: null,
+      icons: null, motion: null, nav: null, fontScale: 1.0 },
+      '已一键应用主题：' + tid.toUpperCase() + '（无需手动调参）');
   });
 
   $('modeSeg').addEventListener('click', function (e) {
