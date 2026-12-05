@@ -3,99 +3,196 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>主题工坊</title>
+<title>主题工坊 2.0</title>
 <style>
   :root{
-    --bg:#111214; --card:#1b1d20; --ink:#f2f3f5; --mid:#9aa0a6;
-    --line:#2a2d31; --accent:#e8a838; --on-accent:#1a1400;
+    --bg:#111214; --card:#1b1d20; --card2:#24272c; --ink:#f2f3f5; --mid:#9aa0a6;
+    --line:#2c3036; --accent:#6750A4; --on-accent:#ffffff;
   }
   body.light{
-    --bg:#f6f7f9; --card:#ffffff; --ink:#16181b; --mid:#6b7177;
-    --line:#e4e7eb; --on-accent:#ffffff;
+    --bg:#f4f5f8; --card:#ffffff; --card2:#eef0f4; --ink:#16181b; --mid:#666c73;
+    --line:#e0e3e8; --on-accent:#ffffff;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
-    font:14px/1.55 -apple-system,"Noto Sans SC","PingFang SC",sans-serif}
-  .wrap{padding:18px 18px 40px;max-width:720px;margin:0 auto}
-  h1{font-size:19px;margin:0 0 4px}
-  .sub{color:var(--mid);font-size:12px;margin-bottom:18px}
+    font:13.5px/1.5 -apple-system,"Noto Sans SC","PingFang SC",sans-serif}
+  .wrap{padding:16px 16px 48px;max-width:780px;margin:0 auto}
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px}
+  h1{font-size:19px;margin:0;display:flex;align-items:center;gap:8px}
+  .badge{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--card2);
+    border:1px solid var(--line);color:var(--mid);font-weight:500}
+  .sub{color:var(--mid);font-size:12px;margin-top:2px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
-    padding:16px;margin-bottom:14px}
-  .label{font-size:12px;color:var(--mid);margin-bottom:10px;letter-spacing:.02em}
-  .preview{height:52px;border-radius:12px;display:flex;align-items:center;
-    justify-content:center;font-weight:700;font-size:13px;color:var(--on-accent);
-    background:var(--accent);transition:background .18s}
-  .swatches{display:flex;flex-wrap:wrap;gap:10px}
-  .sw{width:46px;height:46px;border-radius:13px;border:2px solid transparent;
-    cursor:pointer;position:relative;transition:transform .12s,border-color .12s}
-  .sw:active{transform:scale(.94)}
-  .sw.on{border-color:var(--ink)}
-  .sw.on:after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;
-    justify-content:center;color:#fff;font-size:16px;text-shadow:0 1px 3px rgba(0,0,0,.45)}
-  .row{display:flex;gap:8px;flex-wrap:wrap}
+    padding:15px;margin-bottom:14px}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .sec-title{font-weight:700;font-size:14px;letter-spacing:.01em}
+  .sec-reset{border:0;background:transparent;color:var(--accent);font-size:12px;
+    font-weight:600;cursor:pointer;padding:4px 6px;border-radius:6px}
+  .sec-reset:active{opacity:.7}
+  .label{font-size:12px;color:var(--mid);margin:10px 0 6px}
   .seg{display:flex;background:var(--bg);border:1px solid var(--line);
-    border-radius:12px;padding:3px;gap:3px;flex:1;min-width:210px}
+    border-radius:11px;padding:3px;gap:3px}
   .seg button{flex:1;border:0;background:transparent;color:var(--mid);
-    padding:9px 6px;border-radius:9px;font-size:12.5px;cursor:pointer}
-  .seg button.on{background:var(--card);color:var(--ink);font-weight:600;
+    padding:8px 6px;border-radius:8px;font-size:12.5px;cursor:pointer;transition:all .15s}
+  .seg button.on{background:var(--card2);color:var(--ink);font-weight:600;
     box-shadow:0 1px 3px rgba(0,0,0,.18)}
-  .btn{border:0;border-radius:12px;padding:12px 16px;font-size:13.5px;
-    font-weight:600;cursor:pointer;background:var(--accent);color:var(--on-accent)}
+  .grid-roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:8px}
+  .role-item{display:flex;align-items:center;gap:8px;background:var(--bg);
+    border:1px solid var(--line);border-radius:11px;padding:7px 9px}
+  .role-item input[type=color]{width:26px;height:26px;border:0;padding:0;background:none;cursor:pointer;border-radius:6px}
+  .role-meta{flex:1;min-width:0}
+  .role-name{font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .role-hex{font-size:10.5px;color:var(--mid);font-family:monospace}
+  .comp-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .comp-tab{border:1px solid var(--line);background:var(--bg);color:var(--mid);
+    padding:6px 11px;border-radius:999px;font-size:12px;cursor:pointer}
+  .comp-tab.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+  .form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+  .field{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+  .field label{display:block;font-size:11px;color:var(--mid);margin-bottom:3px}
+  .field input{width:100%;border:0;background:transparent;color:var(--ink);
+    font-size:12.5px;outline:none;font-family:monospace}
+  .slider-row{display:flex;align-items:center;gap:10px;margin:6px 0}
+  .slider-row span{font-size:12px;min-width:95px;color:var(--mid)}
+  .slider-row input[type=range]{flex:1}
+  .slider-row b{font-size:12px;min-width:44px;text-align:right;font-family:monospace}
+  .btn-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .btn{border:0;border-radius:12px;padding:11px 16px;font-size:13px;
+    font-weight:600;cursor:pointer;background:var(--accent);color:var(--on-accent);flex:1}
   .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500}
   .btn:active{opacity:.82}
-  .full{width:100%;margin-top:12px}
-  .tip{color:var(--mid);font-size:11.5px;margin-top:10px;line-height:1.6}
-  .status{font-size:12px;color:var(--mid);margin-top:8px;min-height:18px}
-  .badge{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:999px;
-    background:var(--bg);border:1px solid var(--line);color:var(--mid);margin-left:6px}
+  .status{font-size:12px;color:var(--mid);margin-top:8px;min-height:18px;text-align:center}
+  .spring-box{height:44px;border-radius:11px;background:var(--card2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;
+    margin-top:8px;cursor:pointer;user-select:none}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>主题工坊 <span class="badge" id="ver">v1.2.0</span></h1>
-  <div class="sub">选一个颜色，应用到助手的强调色与外观。</div>
-
-  <div class="card">
-    <div class="label">预览</div>
-    <div class="preview" id="preview">强调色预览</div>
-  </div>
-
-  <div class="card">
-    <div class="label">强调色</div>
-    <div class="swatches" id="swatches"></div>
-  </div>
-
-  <div class="card">
-    <div class="label">外观</div>
-    <div class="row">
-      <div class="seg" id="modeSeg">
-        <button data-dark="1">深色</button>
-        <button data-dark="0">浅色</button>
-      </div>
+  <div class="top">
+    <div>
+      <h1>主题工坊 <span class="badge" id="ver">v2.0.0</span></h1>
+      <div class="sub">由插件驱动的 UI 配置引擎 v2 · 宿主设置页保持极简，精细调节全在这里完成</div>
     </div>
-    <div class="row" style="margin-top:10px">
-      <div class="seg" id="styleSeg">
-        <button data-style="0">经典</button>
-        <button data-style="1">Material 3</button>
-        <button data-style="2">MiuiX</button>
-      </div>
+    <button class="sec-reset" id="resetAllBtn">全部恢复默认</button>
+  </div>
+
+  <!-- 1. 基础预设 -->
+  <div class="card">
+    <div class="sec-head">
+      <div class="sec-title">1 · 基础预设</div>
+      <span class="badge" id="effBadge">当前：深色</span>
+    </div>
+    <div class="label">主题预设（切换时自动关联配套图标集与弹簧动效）</div>
+    <div class="seg" id="themeSeg">
+      <button data-theme="m3">M3</button>
+      <button data-theme="ios">iOS</button>
+      <button data-theme="miuix">MiuiX</button>
+      <button data-theme="classic">经典</button>
+    </div>
+    <div class="label">色彩模式（浅色 / 深色 / 跟随系统三态）</div>
+    <div class="seg" id="modeSeg">
+      <button data-mode="light">浅色</button>
+      <button data-mode="dark">深色</button>
+      <button data-mode="system">跟随系统</button>
+    </div>
+    <div class="slider-row" style="margin-top:10px">
+      <span>全局字号倍率</span>
+      <input type="range" id="fontScale" min="0.85" max="1.25" step="0.05" value="1.00">
+      <b id="fontScaleV">1.00x</b>
     </div>
   </div>
 
+  <!-- 2. 颜色细调 -->
   <div class="card">
-    <div class="label">本机</div>
-    <div class="tip" id="dev" style="margin-top:0">读取中…</div>
+    <div class="sec-head">
+      <div class="sec-title">2 · 颜色细调（12 角色 · 浅/深独立存储）</div>
+      <button class="sec-reset" id="resetColorsBtn">重置颜色</button>
+    </div>
+    <div class="grid-roles" id="colorGrid"></div>
+  </div>
+
+  <!-- 3. 控件样式 -->
+  <div class="card">
+    <div class="sec-head">
+      <div class="sec-title">3 · 控件样式（单控件精细覆盖）</div>
+      <button class="sec-reset" id="resetCompBtn">重置当前控件</button>
+    </div>
+    <div class="comp-tabs" id="compTabs">
+      <button class="comp-tab on" data-comp="button">按钮 Button</button>
+      <button class="comp-tab" data-comp="card">卡片 Card</button>
+      <button class="comp-tab" data-comp="input">输入框 Input</button>
+      <button class="comp-tab" data-comp="listItem">列表项 ListItem</button>
+      <button class="comp-tab" data-comp="dialog">弹窗 Dialog</button>
+    </div>
+    <div class="form-grid" id="compFields">
+      <div class="field"><label>背景色 (#RRGGBB)</label><input id="c_color" placeholder="跟随主题"></div>
+      <div class="field"><label>文字色 (#RRGGBB)</label><input id="c_textColor" placeholder="跟随主题"></div>
+      <div class="field"><label>圆角 dp (0~60)</label><input id="c_radius" type="number" placeholder="默认"></div>
+      <div class="field"><label>边框宽度 dp (0~8)</label><input id="c_borderWidth" type="number" step="0.5" placeholder="默认"></div>
+      <div class="field"><label>边框颜色 (#RRGGBB)</label><input id="c_borderColor" placeholder="跟随主题"></div>
+      <div class="field"><label>水平内边距 paddingX dp</label><input id="c_paddingX" type="number" placeholder="默认"></div>
+      <div class="field"><label>垂直内边距 paddingY dp</label><input id="c_paddingY" type="number" placeholder="默认"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="saveCompBtn">保存当前控件覆盖</button>
+    </div>
+  </div>
+
+  <!-- 4. 图标与动效 -->
+  <div class="card">
+    <div class="sec-head">
+      <div class="sec-title">4 · 图标与物理弹簧动效</div>
+      <button class="sec-reset" id="resetMotionIconBtn">重置图标与动效</button>
+    </div>
+    <div class="label">矢量图标集</div>
+    <div class="seg" id="iconSeg">
+      <button data-icon="material-symbols-rounded">M3 圆润双色</button>
+      <button data-icon="phosphor-regular">iOS 双色</button>
+      <button data-icon="lucide">Lucide 线性</button>
+    </div>
+    <div class="slider-row" style="margin-top:8px">
+      <span>图标尺寸 dp</span>
+      <input type="range" id="iconSize" min="16" max="28" step="1" value="21">
+      <b id="iconSizeV">21dp</b>
+    </div>
+    <div class="slider-row">
+      <span>图标线宽</span>
+      <input type="range" id="iconStroke" min="1.2" max="3.0" step="0.1" value="2.0">
+      <b id="iconStrokeV">2.0</b>
+    </div>
+
+    <div class="label">动效曲线预设</div>
+    <div class="seg" id="motionSeg">
+      <button data-motion="m3-emphasized">M3 强调</button>
+      <button data-motion="m3-standard">M3 标准</button>
+      <button data-motion="ios-spring">iOS 弹簧</button>
+      <button data-motion="none">无动效</button>
+    </div>
+    <div class="slider-row" style="margin-top:8px">
+      <span>基准时长 ms</span>
+      <input type="range" id="moDur" min="0" max="700" step="25" value="400">
+      <b id="moDurV">400ms</b>
+    </div>
+    <div class="slider-row">
+      <span>弹簧阻尼比 ζ</span>
+      <input type="range" id="moDamp" min="0.45" max="1.15" step="0.03" value="0.80">
+      <b id="moDampV">0.80</b>
+    </div>
+    <div class="slider-row">
+      <span>弹簧刚度 k</span>
+      <input type="range" id="moStiff" min="140" max="700" step="20" value="380">
+      <b id="moStiffV">380</b>
+    </div>
+    <div class="spring-box" id="springPreview">▶ 点此实时预览当前弹簧曲线与悬浮窗</div>
   </div>
 
   <div class="card">
-    <div class="label">其他</div>
-    <button class="btn ghost full" id="overlayBtn" style="margin-top:0">试一下悬浮窗</button>
-    <div class="tip">悬浮窗由宿主渲染，最大只占屏幕 45%，四边留白保证底部上滑、侧边返回、顶部下拉都能用。</div>
+    <div class="sec-head"><div class="sec-title">本机状态</div></div>
+    <div class="sub" id="dev" style="line-height:1.65">读取中…</div>
   </div>
 
-  <button class="btn full" id="applyBtn">应用到助手</button>
   <div class="status" id="status"></div>
 </div>
-<!-- 逻辑由宿主注入 main.js，这里不要再引一次，否则会在 SBZYB 就绪前执行 -->
 </body>
 </html>
